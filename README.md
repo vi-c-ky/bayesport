@@ -119,6 +119,18 @@ pytest tests/ -v
 
 ---
 
+## Example Output
+
+Markowitz efficient frontier and the weight-instability finding from `01_markowitz_baseline.ipynb`, computed with this repo's own `ReturnPreprocessor` / `MarkowitzOptimiser` / CVXPY (CLARABEL) pipeline.
+
+**Data note:** Yahoo Finance is unreachable from the environment this was generated in, so the prices behind this figure are synthetic — a 30-asset factor model (sector loadings + regime-shifting drift) built to match the real `DEFAULT_TICKERS` universe's sector composition, not live market data. `PriceDataFetcher` still fetches real Yahoo Finance data when network access is available.
+
+On this synthetic 10-year sample, the full-sample max-Sharpe portfolio returns 16.3% at 15.5% volatility (Sharpe 0.79). The right panel re-runs the same max-Sharpe optimisation on 2/3/5/10-year training windows: the top holdings and their weights shift substantially between windows — the instability the notebook's own "Key Insight" describes.
+
+![Efficient frontier and Markowitz weight instability across training-window length](bayesport_frontier.png)
+
+---
+
 ## Notebooks
 
 | # | Topic | Key Insight |
